@@ -1,5 +1,5 @@
 // Macht Würfelschmied offline spielbar. Mit Internet wird immer die neueste Version geladen.
-const SPEICHER='wuerfelschmied-4eda991f';
+const SPEICHER='wuerfelschmied-289841f1';
 const DATEIEN=['./','index.html','manifest.json','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SPEICHER).then(c=>c.addAll(DATEIEN)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('wuerfelschmied-')&&n!==SPEICHER).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
